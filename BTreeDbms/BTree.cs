@@ -239,7 +239,7 @@ namespace BTreeDbms
             {
                 int i = inNode.Index;
 
-                // Випадок 1: ключ у листку - просто видаляємо його.
+                // Випадок: ключ у листку - просто видаляємо його.
                 if (x.IsLeaf)
                 {
                     x.Records.RemoveAt(i);
@@ -249,7 +249,7 @@ namespace BTreeDbms
                 BTreeNode y = x.Children[i];     // нащадок, що передує ключу k
                 BTreeNode z = x.Children[i + 1]; // нащадок, що слідує за ключем k
 
-                // Випадок 2а: у y не менше t ключів - замінюємо k попередником k'
+                // Випадок: у y не менше t ключів - замінюємо k попередником k'
                 // (найбільшим ключем піддерева y) і рекурсивно видаляємо k' з y.
                 if (y.KeyCount >= T)
                 {
@@ -258,7 +258,7 @@ namespace BTreeDbms
                     return DeleteFromSubtree(y, predecessor.Key);
                 }
 
-                // Випадок 2б: у z не менше t ключів - замінюємо k наступником k'
+                // Випадок: у z не менше t ключів - замінюємо k наступником k'
                 // (найменшим ключем піддерева z) і рекурсивно видаляємо k' з z.
                 if (z.KeyCount >= T)
                 {
@@ -267,7 +267,7 @@ namespace BTreeDbms
                     return DeleteFromSubtree(z, successor.Key);
                 }
 
-                // Випадок 2в: у y і z по t-1 ключів - вносимо k і всі ключі z в y
+                // Випадок: у y і z по t-1 ключів - вносимо k і всі ключі z в y
                 // (y отримує 2t-1 ключів), z видаляємо, потім рекурсивно видаляємо k з y.
                 MergeChildren(x, i);
                 return DeleteFromSubtree(y, key);
@@ -279,7 +279,7 @@ namespace BTreeDbms
                 return false; // дійшли до листка - ключа в дереві немає
             }
 
-            // Випадок 3: x.c[i] - корінь піддерева, яке має містити ключ.
+            // Випадок: x.c[i] - корінь піддерева, яке має містити ключ.
             int childIndex = inNode.Index;
             BTreeNode child = x.Children[childIndex];
 
@@ -299,23 +299,23 @@ namespace BTreeDbms
 
                 if (leftSibling != null && leftSibling.KeyCount >= T)
                 {
-                    // Випадок 3а (лівий сусід має щонайменше t ключів).
+                    // Випадок (лівий сусід має щонайменше t ключів).
                     BorrowFromLeft(x, childIndex);
                 }
                 else if (rightSibling != null && rightSibling.KeyCount >= T)
                 {
-                    // Випадок 3а (правий сусід має щонайменше t ключів).
+                    // Випадок (правий сусід має щонайменше t ключів).
                     BorrowFromRight(x, childIndex);
                 }
                 else if (rightSibling != null)
                 {
-                    // Випадок 3б: зливаємо нащадка з правим сусідом,
+                    // Випадок: зливаємо нащадка з правим сусідом,
                     // ключ-роздільник з x опускається вниз і стає медіаною.
                     MergeChildren(x, childIndex);
                 }
                 else
                 {
-                    // Випадок 3б: правого сусіда немає - зливаємо з лівим.
+                    // Випадок: правого сусіда немає - зливаємо з лівим.
                     MergeChildren(x, childIndex - 1);
                     child = leftSibling;
                 }
@@ -348,7 +348,7 @@ namespace BTreeDbms
         }
 
         /// <summary>
-        /// Випадок 3а з правим сусідом: ключ-роздільник з x переходить у кінець child,
+        /// Випадок з правим сусідом: ключ-роздільник з x переходить у кінець child,
         /// на його місце стає крайній (найменший) ключ правого сусіда,
         /// крайній лівий нащадок сусіда переходить у child.
         /// </summary>
